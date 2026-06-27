@@ -1,0 +1,116 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | LandslideAI admin{% endblock %}
+
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}">LandslideAI admin</a></div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
+
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  :root,
+  html[data-theme="light"],
+  html[data-theme="dark"] {
+    color-scheme: light;
+    --primary: #2563eb;
+    --secondary: #1d4ed8;
+    --accent: #2563eb;
+    --primary-fg: #ffffff;
+    --body-fg: #0f172a;
+    --body-bg: #f1f5f9;
+    --body-quiet-color: #64748b;
+    --body-loud-color: #0f172a;
+    --header-color: #ffffff;
+    --header-branding-color: #ffffff;
+    --header-bg: #2563eb;
+    --header-link-color: #ffffff;
+    --breadcrumbs-fg: #64748b;
+    --breadcrumbs-link-fg: #2563eb;
+    --breadcrumbs-bg: #ffffff;
+    --link-fg: #2563eb;
+    --link-hover-color: #1d4ed8;
+    --link-selected-fg: #1d4ed8;
+    --hairline-color: #e2e8f0;
+    --border-color: #e2e8f0;
+    --error-fg: #dc2626;
+    --message-success-bg: #dcfce7;
+    --message-warning-bg: #fef3c7;
+    --message-error-bg: #fee2e2;
+    --darkened-bg: #e2e8f0;
+    --selected-bg: #dbeafe;
+    --selected-row: #eff6ff;
+    --button-fg: #ffffff;
+    --button-bg: #2563eb;
+    --button-hover-bg: #1d4ed8;
+    --default-button-bg: #15803d;
+    --default-button-hover-bg: #166534;
+    --close-button-bg: #64748b;
+    --close-button-hover-bg: #475569;
+    --delete-button-bg: #dc2626;
+    --delete-button-hover-bg: #b91c1c;
+    --object-tools-fg: #ffffff;
+    --object-tools-bg: #2563eb;
+    --object-tools-hover-bg: #1d4ed8;
+  }
+
+  body,
+  #container {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+
+  #content,
+  .module,
+  .inline-group,
+  div.breadcrumbs,
+  #content-related,
+  .selector-chosen h2,
+  .selector-available h2 {
+    background: #ffffff;
+  }
+
+  .module,
+  .inline-group,
+  #content-related,
+  fieldset.module,
+  .form-row,
+  .submit-row,
+  .results,
+  .paginator {
+    border-color: #e2e8f0;
+  }
+
+  input,
+  textarea,
+  select,
+  .vTextField {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, .15);
+  }
+
+  table thead th,
+  .module h2,
+  .module caption,
+  .inline-group h2 {
+    background: #eff6ff;
+    color: #0f172a;
+  }
+
+  .theme-toggle {
+    display: none;
+  }
+</style>
+{% endblock %}

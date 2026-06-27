@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - LandslideAI</title>
+<style>
+  :root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --red: #dc2626;
+}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+  .auth-card {
+    width: min(100%, 420px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+  }
+  .brand { text-align: center; margin-bottom: 24px; }
+  .brand-mark { font-size: 34px; line-height: 1; margin-bottom: 10px; }
+  .brand-title { font-size: 22px; font-weight: 700; }
+  .brand-subtitle { margin-top: 6px; color: var(--muted); font-size: 13px; }
+  label {
+    display: block;
+    margin: 16px 0 7px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+  }
+  input:focus { border-color: var(--accent); }
+  .btn {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .error {
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 1px solid rgba(239, 68, 68, .35);
+    border-radius: 6px;
+    background: rgba(239, 68, 68, .1);
+    color: var(--red);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .auth-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+    font-size: 13px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <center><h1>AI LANDSLIDE PREDICTION SYSTEM</h1><br>
+  <main class="auth-card">
+    <div class="brand">
+      <div class="brand-mark">LandslideAI</div>
+      <div class="brand-title">System Login</div>
+      <div class="brand-subtitle">User login.</div>
+    </div>
+
+    {% if form.errors %}
+      <div class="error">Invalid username or password. Please try again.</div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <label for="id_username">Username</label>
+      <input type="text" id="id_username" name="username" autocomplete="username" autofocus required>
+
+      <label for="id_password">Password</label>
+      <input type="password" id="id_password" name="password" autocomplete="current-password" required>
+
+      <input type="hidden" name="next" value="{{ next|default:'/api/govt/' }}">
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+    <div class="auth-links">
+      <a href="{% url 'forgot-password' %}">Forgot Password</a>
+      <a href="{% url 'government-register' %}">Create Account</a>
+      <a href="{% url 'authority-login' %}">🏛️ Government Authority Login</a>
+    </div>
+  </main>
+</body>
+</html>

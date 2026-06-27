@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Authority Account - LandslideAI</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --red: #dc2626;
+    --green: #15803d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+  .auth-shell { width: min(100%, 420px); }
+  .app-title {
+    margin-bottom: 18px;
+    text-align: center;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+  .auth-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+  }
+  .brand { text-align: center; margin-bottom: 24px; }
+  .brand-mark { font-size: 16px; line-height: 1; margin-bottom: 10px; color: var(--accent); font-weight: 800; }
+  .brand-title { font-size: 22px; font-weight: 700; }
+  .brand-subtitle { margin-top: 6px; color: var(--muted); font-size: 13px; }
+  label {
+    display: block;
+    margin: 16px 0 7px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+  }
+  input:focus { border-color: var(--accent); }
+  .btn {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .error, .message {
+    margin-bottom: 16px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .error {
+    border: 1px solid rgba(239, 68, 68, .35);
+    background: rgba(239, 68, 68, .1);
+    color: var(--red);
+  }
+  .message { background: #eff6ff; color: var(--accent); }
+  .message.error { background: rgba(239, 68, 68, .1); color: var(--red); }
+  .message.success { background: rgba(34, 197, 94, .1); color: var(--green); }
+  .field-error {
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  .hint {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  .auth-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+    font-size: 13px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="auth-shell">
+    <h1 class="app-title">AI LANDSLIDE PREDICTION SYSTEM</h1>
+
+    <main class="auth-card">
+      <div class="brand">
+        <div class="brand-mark">AUTHORITY</div>
+        <div class="brand-title">Create Authority Account</div>
+        <div class="brand-subtitle">Register a new government authority login.</div>
+      </div>
+
+      {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+
+      {% if form.non_field_errors %}
+        <div class="error">{{ form.non_field_errors.0 }}</div>
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+
+        <label for="id_username">Authority username</label>
+        <input type="text" id="id_username" name="username" autocomplete="username" autofocus required value="{{ form.username.value|default:'' }}">
+        {% if form.username.errors %}<div class="field-error">{{ form.username.errors.0 }}</div>{% endif %}
+
+        <label for="id_password1">Password</label>
+        <input type="password" id="id_password1" name="password1" autocomplete="new-password" required>
+        {% if form.password1.errors %}<div class="field-error">{{ form.password1.errors.0 }}</div>{% endif %}
+        <div class="hint">At least 8 characters. Avoid common passwords.</div>
+
+        <label for="id_password2">Confirm password</label>
+        <input type="password" id="id_password2" name="password2" autocomplete="new-password" required>
+        {% if form.password2.errors %}<div class="field-error">{{ form.password2.errors.0 }}</div>{% endif %}
+
+        <button type="submit" class="btn">Create Authority Account</button>
+      </form>
+
+      <div class="auth-links">
+        <a href="{% url 'authority-login' %}">Back to authority login</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
