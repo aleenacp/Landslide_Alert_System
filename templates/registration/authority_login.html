@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Authority Login - LandslideAI</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --red: #dc2626;
+    --green: #15803d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+  .auth-shell { width: min(100%, 420px); }
+  .app-title {
+    margin-bottom: 18px;
+    text-align: center;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+  .auth-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+  }
+  .brand { text-align: center; margin-bottom: 24px; }
+  .brand-mark { font-size: 16px; line-height: 1; margin-bottom: 10px; color: var(--accent); font-weight: 800; }
+  .brand-title { font-size: 22px; font-weight: 700; }
+  .brand-subtitle { margin-top: 6px; color: var(--muted); font-size: 13px; }
+  label {
+    display: block;
+    margin: 16px 0 7px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+  }
+  input:focus { border-color: var(--accent); }
+  .btn {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .error, .message {
+    margin-bottom: 16px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .error {
+    border: 1px solid rgba(239, 68, 68, .35);
+    background: rgba(239, 68, 68, .1);
+    color: var(--red);
+  }
+  .message { background: #eff6ff; color: var(--accent); }
+  .message.error { background: rgba(239, 68, 68, .1); color: var(--red); }
+  .message.success { background: rgba(34, 197, 94, .1); color: var(--green); }
+  .auth-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+    font-size: 13px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="auth-shell">
+    <h1 class="app-title">AI LANDSLIDE PREDICTION SYSTEM</h1>
+
+    <main class="auth-card">
+      <div class="brand">
+        <div class="brand-mark">AUTHORITY</div>
+        <div class="brand-title">Government Authority Login</div>
+        <div class="brand-subtitle">Use the username and password created for your authority account.</div>
+      </div>
+
+      {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+
+      <div id="js-error" class="error" style="display:none">Invalid authority username or password. Please try again.</div>
+
+      <form method="post" id="authority-login-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="error">{{ form.non_field_errors|join:' ' }}</div>
+        {% endif %}
+
+        <label for="id_username">Authority username</label>
+        <input type="text" id="id_username" name="username" autocomplete="username" autofocus required>
+        {% if form.username.errors %}<div class="error">{{ form.username.errors|join:' ' }}</div>{% endif %}
+
+        <label for="id_password">Authority password</label>
+        <input type="password" id="id_password" name="password" autocomplete="current-password" required>
+        {% if form.password.errors %}<div class="error">{{ form.password.errors|join:' ' }}</div>{% endif %}
+
+        <button type="submit" class="btn">Login as Authority</button>
+      </form>
+      <div class="auth-links" style="margin-top:8px; justify-content:center;">
+        <a href="{% url 'login' %}">← Back to user login</a>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function checkAuthorityCredentials(event) {
+      const username = document.getElementById('id_username').value;
+      const password = document.getElementById('id_password').value;
+      const errorBox = document.getElementById('js-error');
+
+      if (username.trim().toLowerCase() === 'govt' && password === 'govt1234') {
+        errorBox.style.display = 'none';
+        return true; // allow form to submit to the server
+      }
+
+      event.preventDefault();
+      errorBox.style.display = 'block';
+      return false;
+    }
+  </script>
+</body>
+</html>
