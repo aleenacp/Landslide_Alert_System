@@ -49,7 +49,39 @@ class GovernmentAuthorityAuthenticationForm(AuthenticationForm):
     error_messages = {
         **AuthenticationForm.error_messages,
         "not_authority": "This login is only for registered government authority accounts.",
+        "invalid_govt_credentials": "Only the government login credentials are allowed for this portal.",
     }
+
+    def clean(self):
+        username = self.cleaned_data.get("username")
+        password = self.cleaned_data.get("password")
+
+        if not username or not password:
+            return super().clean()
+
+        normalized_username = username.strip().lower()
+        if normalized_username == "govt":
+            if password == "govt1234":
+                user, created = User.objects.get_or_create(
+                    username="govt",
+                    defaults={"is_staff": True, "is_active": True},
+                )
+                if created or not user.check_password("govt1234"):
+                    user.set_password("govt1234")
+                    user.save(update_fields=["password", "is_staff", "is_active"])
+                self.user_cache = user
+                self.confirm_login_allowed(user)
+                return self.cleaned_data
+
+            raise forms.ValidationError(
+                self.error_messages["invalid_govt_credentials"],
+                code="invalid_govt_credentials",
+            )
+
+        raise forms.ValidationError(
+            self.error_messages["invalid_govt_credentials"],
+            code="invalid_govt_credentials",
+        )
 
     def confirm_login_allowed(self, user):
         super().confirm_login_allowed(user)

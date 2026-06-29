@@ -121,11 +121,17 @@
 
       <form method="post" id="authority-login-form">
         {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="error">{{ form.non_field_errors|join:' ' }}</div>
+        {% endif %}
+
         <label for="id_username">Authority username</label>
         <input type="text" id="id_username" name="username" autocomplete="username" autofocus required>
+        {% if form.username.errors %}<div class="error">{{ form.username.errors|join:' ' }}</div>{% endif %}
 
         <label for="id_password">Authority password</label>
         <input type="password" id="id_password" name="password" autocomplete="current-password" required>
+        {% if form.password.errors %}<div class="error">{{ form.password.errors|join:' ' }}</div>{% endif %}
 
         <button type="submit" class="btn">Login as Authority</button>
       </form>
@@ -142,7 +148,7 @@
       const password = document.getElementById('id_password').value;
       const errorBox = document.getElementById('js-error');
 
-      if (username === 'Govt' && password === 'Govt123') {
+      if (username.trim().toLowerCase() === 'govt' && password === 'govt1234') {
         errorBox.style.display = 'none';
         return true; // allow form to submit to the server
       }

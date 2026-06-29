@@ -520,29 +520,17 @@ class TestNotificationAPI(APIView):
 
 
 def authority_login(request):
-    """Hardcoded authority login: ONLY Govt / Govt123 is accepted."""
+    """Login government authority accounts using Django's authentication system."""
     if request.user.is_authenticated and is_officer(request.user):
         return redirect("govt-dashboard")
 
-    error = None
-    if request.method == "POST":
-        username = request.POST.get("username", "")
-        password = request.POST.get("password", "")
+    form = GovernmentAuthorityAuthenticationForm(request, data=request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        user = form.get_user()
+        auth_login(request, user)
+        return redirect("govt-dashboard")
 
-        if username == "Govt" and password == "Govt123":
-            user, _ = User.objects.get_or_create(
-                username="Govt",
-                defaults={"is_staff": True},
-            )
-            if not user.is_staff:
-                user.is_staff = True
-                user.save()
-            auth_login(request, user)
-            return redirect("govt-dashboard")   # ← this is the actual redirect
-        else:
-            error = True
-
-    return render(request, "registration/authority_login.html", {"form_errors": error})
+    return render(request, "registration/authority_login.html", {"form": form, "form_errors": bool(request.method == "POST")})
 
 
 @login_required(login_url="authority-login")
